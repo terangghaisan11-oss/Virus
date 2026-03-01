@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚠️ VIRUS DETECTED ⚠️</title>
+    <style>
+        /* RESET TOTAL - ANTI INTERAKSI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #000;
+        }
+
+        /* MAIN OVERLAY - FULLSCREEN */
+        .virus-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: none;
+            animation: bgStrobe 0.05s infinite;
+        }
+
+        @keyframes bgStrobe {
+            0%, 100% { background: #000; }
+            20% { background: #f00; }
+            40% { background: #0f0; }
+            60% { background: #00f; }
+            80% { background: #ff0; }
+        }
+
+        /* KONTEN */
+        .content {
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            z-index: 10000000;
+            pointer-events: none;
+        }
+
+        /* TEKS UTAMA */
+        .main-text {
+            font-size: 120px;
+            font-weight: 900;
+            color: #ff0000;
+            text-transform: uppercase;
+            text-shadow: 
+                10px 10px 0 #00ff00,
+                -10px -10px 0 #0000ff,
+                15px 15px 30px #000;
+            animation: textGlitch 0.08s infinite;
+            white-space: nowrap;
+            margin-bottom: 20px;
+        }
+
+        @keyframes textGlitch {
+            0%, 100% { transform: translate(0, 0) skew(0deg); }
+            20% { transform: translate(-15px, 10px) skew(10deg); }
+            40% { transform: translate(15px, -10px) skew(-10deg); }
+            60% { transform: translate(-10px, -5px) skew(5deg); }
+            80% { transform: translate(10px, 5px) skew(-5deg); }
+        }
+
+        .sub-text {
+            font-size: 70px;
+            font-weight: bold;
+            color: #00ff00;
+            text-transform: uppercase;
+            text-shadow: 5px 5px 0 #ff0000;
+            animation: flicker 0.2s infinite;
+            margin-bottom: 40px;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .warning {
+            font-size: 40px;
+            color: #ffff00;
+            margin-bottom: 50px;
+            animation: warningBlink 0.5s infinite;
+        }
+
+        @keyframes warningBlink {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px yellow; }
+            50% { opacity: 0.5; text-shadow: 0 0 50px red; }
+        }
+
+        /* COUNTER */
+        .counter-container {
+            background: #111;
+            border: 5px solid #ff0000;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 500px;
+            animation: borderPulse 1s infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: #ff0000; box-shadow: 0 0 50px red; }
+            50% { border-color: #00ff00; box-shadow: 0 0 50px lime; }
+        }
+
+        .counter-label {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .counter {
+            font-size: 80px;
+            color: #ff0000;
+            font-family: monospace;
+            font-weight: bold;
+            animation: counterShake 0.3s infinite;
+        }
+
+        @keyframes counterShake {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); color: #00ff00; }
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 800px;
+            height: 50px;
+            background: #111;
+            border: 4px solid #ff0000;
+            border-radius: 25px;
+            margin: 40px auto;
+            overflow: hidden;
+            max-width: 90%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #00ff00, #0000ff, #ffff00, #ff00ff);
+            animation: progressMove 0.5s infinite linear;
+        }
+
+        @keyframes progressMove {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* FAKE SYSTEM INFO */
+        .sys-info {
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 18px;
+            text-align: left;
+            background: rgba(0,0,0,0.9);
+            padding: 30px;
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 30px auto;
+            width: 90%;
+        }
+
+        .sys-info div {
+            margin: 15px 0;
+            animation: infoFlicker 2s infinite;
+        }
+
+        @keyframes infoFlicker {
+            0%, 100% { opacity: 1; }
+            95% { opacity: 0.5; }
+        }
+
+        /* GLITCH LAYERS */
+        .glitch-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000000;
+            mix-blend-mode: multiply;
+        }
+
+        .glitch-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: rgba(255,0,0,0.5);
+            animation: lineFall 0.2s infinite;
+        }
+
+        @keyframes lineFall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+
+        /* NOISE OVERLAY */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255,0,0,0.1) 0px,
+                rgba(0,255,0,0.1) 2px,
+                rgba(0,0,255,0.1) 4px,
+                transparent 6px
+            );
+            pointer-events: none;
+            z-index: 10000001;
+            animation: noiseMove 0.05s infinite;
+        }
+
+        @keyframes noiseMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 10px; }
+        }
+
+        /* PESAN BAWAH */
+        .bottom-message {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            z-index: 10000002;
+            animation: messageGlow 2s infinite;
+        }
+
+        @keyframes messageGlow {
+            0%, 100% { color: #666; }
+            50% { color: #ff0000; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MAIN OVERLAY -->
+    <div class="virus-overlay" id="virusOverlay">
+        <div class="content">
+            <div class="main-text">⚠️ VIRUS ⚠️</div>
+            <div class="sub-text">YOU ARE AN IDIOT!</div>
+            <div class="warning">🔴 SYSTEM LOCKED 🔴</div>
+            
+            <!-- COUNTER -->
+            <div class="counter-container">
+                <div class="counter-label">FILES INFECTED:</div>
+                <div class="counter" id="counter">0</div>
+            </div>
+            
+            <!-- PROGRESS BAR -->
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <!-- SYSTEM INFO -->
+            <div class="sys-info" id="sysInfo">
+                <div>💀 STATUS: CRITICAL INFECTION</div>
+                <div>📁 FILES ENCRYPTED: <span id="fileCount">0</span></div>
+                <div>🛡️ ANTIVIRUS: OVERRIDDEN</div>
+                <div>🌐 IP: 127.0.0.1 (BLOCKED)</div>
+                <div>⏰ TIME LEFT: <span id="timeLeft">∞</span></div>
+                <div>⚠️ CLOSING = DATA LOSS ⚠️</div>
+            </div>
+            
+            <div class="bottom-message">
+                💀 SATU-SATUNYA CARA KELUAR: RESTART HP 💀
+            </div>
+        </div>
+    </div>
+    
+    <!-- GLITCH LAYERS -->
+    <div class="glitch-layer" id="glitchLayer"></div>
+    <div class="noise"></div>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            // ============================================
+            // SUPER LOCK - GABISA KELUAR SAMA SEKALI
+            // ============================================
+            
+            // 1. BLOCK BACK BUTTON - PALING AMPUH
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', function() {
+                // Push state terus menerus
+                for(let i = 0; i < 100; i++) {
+                    history.pushState(null, null, location.href + '#locked-' + i);
+                }
+                // Paksa reload
+                location.reload();
+            });
+            
+            // 2. BLOCK SEMUA TOMBOL KEYBOARD
+            window.addEventListener('keydown', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                
+                // Block semua tombol termasuk F11, Escape, Alt+Tab, dll
+                return false;
+            }, true);
+            
+            // 3. BLOCK BEFORE UNLOAD - GABISA CLOSE TAB
+            window.addEventListener('beforeunload', function(e) {
+                e.preventDefault();
+                e.returnValue = '⚠️ PERINGATAN: JANGAN TUTUP! DATA AKAN HILANG PERMANEN!';
+                return '⚠️ PERINGATAN: JANGAN TUTUP! DATA AKAN HILANG PERMANEN!';
+            });
+            
+            // 4. BLOCK UNLOAD - GABISA CLOSE
+            window.addEventListener('unload', function(e) {
+                e.preventDefault();
+                // Force infinite loop
+                while(true) {}
+            });
+            
+            // 5. BLOCK PAGE HIDE
+            window.addEventListener('pagehide', function(e) {
+                e.preventDefault();
+                // Reload page
+                location.reload();
+            });
+            
+            // 6. BLOCK VISIBILITY CHANGE (ALT+TAB)
+            document.addEventListener('visibilitychange', function() {
+                if(document.hidden) {
+                    // Force fullscreen lagi
+                    if (document.documentElement.requestFullscreen) {
+                        document.documentElement.requestFullscreen();
+                    }
+                    // Play sound alarm
+                    playAlarm();
+                }
+            });
+            
+            // 7. BLOCK SEMUA TOUCH GESTURES
+            document.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }, { passive: false });
+            
+            document.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }, { passive: false });
+            
+            document.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }, { passive: false });
+            
+            // 8. BLOCK MOUSE EVENTS
+            document.addEventListener('mousedown', e => e.preventDefault());
+            document.addEventListener('mouseup', e => e.preventDefault());
+            document.addEventListener('mousemove', e => e.preventDefault());
+            document.addEventListener('click', e => e.preventDefault());
+            document.addEventListener('dblclick', e => e.preventDefault());
+            
+            // 9. BLOCK CONTEXT MENU (RIGHT CLICK)
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            
+            // 10. BLOCK SELECT, COPY, PASTE, CUT
+            document.addEventListener('selectstart', e => e.preventDefault());
+            document.addEventListener('dragstart', e => e.preventDefault());
+            document.addEventListener('copy', e => e.preventDefault());
+            document.addEventListener('paste', e => e.preventDefault());
+            document.addEventListener('cut', e => e.preventDefault());
+            
+            // 11. BLOCK SCROLL
+            window.addEventListener('scroll', e => e.preventDefault());
+            document.addEventListener('scroll', e => e.preventDefault());
+            
+            // 12. WAKE LOCK - MENCEGAH LAYAR MATI
+            if ('wakeLock' in navigator) {
+                let wakeLock = null;
+                (async () => {
+                    try {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                        wakeLock.addEventListener('release', () => {
+                            // Re-request if released
+                            navigator.wakeLock.request('screen');
+                        });
+                    } catch(e) {}
+                })();
+            }
+            
+            // 13. FORCE FULLSCREEN
+            function goFullScreen() {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                } else if (document.documentElement.mozRequestFullScreen) {
+                    document.documentElement.mozRequestFullScreen();
+                } else if (document.documentElement.msRequestFullscreen) {
+                    document.documentElement.msRequestFullscreen();
+                }
+            }
+            
+            // Try fullscreen every second
+            goFullScreen();
+            setInterval(goFullScreen, 1000);
+            
+            // 14. BLOCK FULLSCREEN EXIT
+            document.addEventListener('fullscreenchange', () => {
+                if (!document.fullscreenElement) {
+                    goFullScreen();
+                }
+            });
+            
+            document.addEventListener('webkitfullscreenchange', () => {
+                if (!document.webkitFullscreenElement) {
+                    goFullScreen();
+                }
+            });
+            
+            // ============================================
+            // AUDIO - ANNOYING SOUND
+            // ============================================
+            
+            let audioCtx = null;
+            
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                return audioCtx;
+            }
+            
+            function playAlarm() {
+                try {
+                    const ctx = initAudio();
+                    if (ctx.state === 'suspended') {
+                        ctx.resume();
+                    }
+                    
+                    // Create multiple oscillators for annoying sound
+                    for(let i = 0; i < 5; i++) {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = ['sine', 'square', 'sawtooth', 'triangle'][Math.floor(Math.random() * 4)];
+                        osc.frequency.value = 200 + Math.random() * 800;
+                        
+                        gain.gain.value = 0.1;
+                        
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.1 + Math.random() * 0.2);
+                    }
+                } catch(e) {}
+            }
+            
+            function playLoop() {
+                setInterval(() => {
+                    for(let i = 0; i < 3; i++) {
+                        setTimeout(playAlarm, i * 100);
+                    }
+                }, 500);
+            }
+            
+            // Auto-play after user interaction
+            document.body.addEventListener('click', function init() {
+                playLoop();
+                document.body.removeEventListener('click', init);
+            }, { once: true });
+            
+            // Trigger click automatically
+            setTimeout(() => {
+                document.body.click();
+            }, 1000);
+            
+            // ============================================
+            // VISUAL EFFECTS
+            // ============================================
+            
+            // Counter naik cepat
+            let counter = 0;
+            const counterEl = document.getElementById('counter');
+            const fileCountEl = document.getElementById('fileCount');
+            
+            setInterval(() => {
+                counter += Math.floor(Math.random() * 1000) + 100;
+                counterEl.textContent = counter.toLocaleString();
+                fileCountEl.textContent = (counter * 2).toLocaleString();
+            }, 50);
+            
+            // Generate glitch lines
+            const glitchLayer = document.getElementById('glitchLayer');
+            for(let i = 0; i < 100; i++) {
+                const line = document.createElement('div');
+                line.className = 'glitch-line';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.width = Math.random() * 100 + '%';
+                line.style.animationDelay = Math.random() * 2 + 's';
+                line.style.background = `rgb(${Math.random()*255},${Math.random()*255},${Math.random()*255})`;
+                glitchLayer.appendChild(line);
+            }
+            
+            // Random system info update
+            const timeLeftEl = document.getElementById('timeLeft');
+            setInterval(() => {
+                timeLeftEl.textContent = Math.floor(Math.random() * 100) + ' HOURS';
+            }, 2000);
+            
+            // Block semua error
+            window.onerror = function() { return true; };
+            
+            // Console spam
+            setInterval(() => {
+                console.log('%c⚠️ VIRUS AKTIF - GABISA KELUAR ⚠️', 'color: red; font-size: 20px;');
+                console.log('%cYOU ARE AN IDIOT!', 'color: green; font-size: 30px;');
+            }, 100);
+            
+            // Alert spam (tapi block dulu biar ga ganggu)
+            // setTimeout(() => {
+            //     alert('⚠️ VIRUS: YOU ARE AN IDIOT! ⚠️');
+            // }, 5000);
+            
+            console.log('%c🔥 SATU-SATUNYA CARA KELUAR: RESTART HP 🔥', 'background: red; color: white; font-size: 24px;');
+            
+        })();
+    </script>
+</body>
+</html>
